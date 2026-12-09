@@ -1,23 +1,630 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Dhruv Gupta — portfolio.dev</title>
-<link rel="stylesheet" href="styles.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dhruv Gupta | I build the systems that catch AI agents cheating</title>
+<meta name="claude:search" content="Dark, animated personal portfolio of a software engineer who builds evaluation platforms for AI coding agents. A live terminal in the hero replays an evaluation run that flags a reward-hacking agent; below are an animated bento grid of the platform, systems, project cards with small animated previews, a scroll timeline of experience and a contact section. Styled like Magic UI and Aceternity landing pages.">
+<meta name="description" content="Dhruv Gupta builds evaluation platforms for AI coding agents: Terminal-Bench-style grading, cheat testing and LLM judges. 600+ tasks evaluated.">
+<meta property="og:title" content="Dhruv Gupta | Evaluation infrastructure for AI coding agents">
+<meta property="og:description" content="I build the systems that catch AI agents cheating.">
+<meta name="theme-color" content="#06070C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06070C;--bg2:#0B0D15;--card:#0E111B;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);--text:#EEF0F8;--muted:#8D93AB;--dim:#5B6178;--indigo:#7C8CFF;--violet:#B48CFF;--mint:#4FE3C1;--flag:#FF5C7A;--amber:#FFC15E;
+--sans:'Geist',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--serif:'Instrument Serif',Georgia,serif}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+::selection{background:rgba(124,140,255,.35)}
+:focus-visible{outline:2px solid var(--indigo);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+[data-reveal]{opacity:0;transform:translateY(18px);filter:blur(6px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1),filter .8s}
+[data-reveal].in{opacity:1;transform:none;filter:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}[data-reveal]{opacity:1;transform:none;filter:none}}
+</style>
 </head>
 <body>
-<div id="root"></div>
 
-<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+<style>
+.nav{position:fixed;top:16px;left:0;right:0;z-index:50;display:flex;justify-content:center;pointer-events:none;padding:0 12px}
+.nav .pill{pointer-events:auto;display:flex;align-items:center;gap:4px;padding:6px;border:1px solid var(--line);border-radius:999px;background:rgba(11,13,21,.62);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);box-shadow:0 10px 40px -10px rgba(0,0,0,.6);transition:gap .4s,padding .4s}
+.nav .logo{display:grid;place-items:center;width:34px;height:34px;border-radius:999px;background:linear-gradient(135deg,var(--indigo),var(--violet));color:#0B0D15;font:700 13px var(--sans);text-decoration:none;letter-spacing:-.02em}
+.nav a.l{padding:7px 14px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:14px;transition:color .2s,background .2s}
+.nav a.l:hover{color:var(--text)}
+.nav a.l.on{color:var(--text);background:rgba(255,255,255,.07)}
+.nav a.cta{padding:7px 14px;border-radius:999px;background:var(--text);color:#0B0D15;text-decoration:none;font-size:14px;font-weight:600}
+@media (max-width:620px){.nav a.l.opt{display:none}}
+</style>
+<div class="pill">
+  <a class="logo" href="#top" aria-label="Dhruv Gupta, back to top">DG</a>
+  <nav aria-label="Main" style="display:contents">
+    <a class="l" href="#platform">Platform</a>
+    <a class="l opt" href="#work">Work</a>
+    <a class="l opt" href="#experience">Experience</a>
+    <a class="cta" href="#contact">Contact</a>
+  </nav>
+</div>
+</header>
 
-<script type="text/babel" src="tweaks-panel.jsx"></script>
-<script type="text/babel" src="data.jsx"></script>
-<script type="text/babel" src="ide.jsx"></script>
-<script type="text/babel" src="components.jsx"></script>
-<script type="text/babel" src="palette.jsx"></script>
-<script type="text/babel" src="app.jsx"></script>
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero" aria-labelledby="h1">
+<style>
+.hero{position:relative;min-height:100vh;padding:132px 0 80px;overflow:hidden;isolation:isolate}
+.hero .grid-bg{position:absolute;inset:0;z-index:-2;background-image:radial-gradient(rgba(255,255,255,.12) 1px,transparent 1px);background-size:24px 24px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 30%,transparent 75%)}
+.hero .spot{position:absolute;inset:0;z-index:-1;background:radial-gradient(520px circle at var(--x,60%) var(--y,30%),rgba(124,140,255,.14),transparent 60%);transition:background .1s}
+.hero .aur{position:absolute;z-index:-3;border-radius:50%;filter:blur(90px);opacity:.55}
+.hero .a1{width:520px;height:520px;left:-140px;top:-120px;background:#3B3FBF;animation:drift 18s ease-in-out infinite alternate}
+.hero .a2{width:460px;height:460px;right:-120px;top:120px;background:#6B2FA8;opacity:.4;animation:drift 22s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(80px,60px) scale(1.15)}}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:56px;align-items:center}
+@media (min-width:1040px){.hero .wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 10px;border:1px solid var(--line2);border-radius:999px;background:rgba(255,255,255,.03);font-size:13px;color:var(--muted)}
+.badge i{position:relative;width:8px;height:8px;border-radius:50%;background:var(--mint)}
+.badge i::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--mint);animation:ping 1.8s cubic-bezier(0,0,.2,1) infinite}
+@keyframes ping{75%,100%{transform:scale(2.6);opacity:0}}
+.hero h1{margin:22px 0 0;font:600 clamp(2.6rem,6.4vw,5rem)/1.02 var(--sans);letter-spacing:-.045em}
+.hero h1 .w{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(14px);animation:wordIn .9s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes wordIn{to{opacity:1;filter:none;transform:none}}
+.hero h1 .grad{background:linear-gradient(100deg,#fff 10%,var(--indigo) 45%,var(--violet) 70%,#fff 95%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:wordIn .9s cubic-bezier(.2,.7,.2,1) forwards,sheen 6s linear 1.4s infinite}
+@keyframes sheen{to{background-position:-220% 0}}
+.hero .sub{margin:26px 0 0;max-width:34rem;font-size:1.13rem;line-height:1.65;color:var(--muted)}
+.hero .sub b{color:var(--text);font-weight:500}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.btn{position:relative;display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font:600 15px var(--sans);text-decoration:none;border:1px solid var(--line2);color:var(--text);background:rgba(255,255,255,.03);transition:border-color .2s,background .2s,transform .2s}
+.btn:hover{border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.06);transform:translateY(-1px)}
+.btn.shimmer{overflow:hidden;border:0;color:#0B0D15;background:linear-gradient(135deg,#C9D0FF,var(--indigo) 50%,var(--violet))}
+.btn.shimmer::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.65) 50%,transparent 70%);transform:translateX(-100%);animation:shim 3.2s ease-in-out 1.5s infinite}
+@keyframes shim{60%,100%{transform:translateX(100%)}}
+.btn svg{width:16px;height:16px}
+.proof{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:40px;color:var(--dim);font-size:13.5px}
+.proof span b{color:var(--text);font-weight:600}
+</style>
+<div class="grid-bg" aria-hidden="true"></div>
+<div class="aur a1" aria-hidden="true"></div><div class="aur a2" aria-hidden="true"></div>
+<div class="spot" aria-hidden="true"></div>
+<div class="wrap">
+  <div>
+    <span class="badge"><i aria-hidden="true"></i>Open to AI evals projects</span>
+    <h1 id="h1" data-split>I build the systems that <span class="grad">catch AI agents cheating.</span></h1>
+    <p class="sub">I'm <b>Dhruv Gupta</b>, a software engineer at Biz-Tech Analytics. I built a Terminal-Bench-style platform that has evaluated <b>600+ coding-agent tasks</b>. It checks that real solutions pass, empty runs fail, and no agent games the grader.</p>
+    <div class="ctas">
+      <a class="btn shimmer" href="#contact">Work with me</a>
+      <a class="btn" href="#platform">See the platform
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10m0 0l-4-4m4 4l4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <div class="proof"><span><b>600+</b> tasks evaluated</span><span><b>10,000+</b> candidates in my ATS</span><span><b>3</b> tiers of cheat testing</span></div>
+  </div>
+
+  <div class="term-shell" data-reveal>
+  <style>
+  .term-shell{position:relative;border-radius:16px;padding:1px;background:linear-gradient(140deg,rgba(124,140,255,.55),rgba(255,255,255,.06) 35%,rgba(255,255,255,.04) 65%,rgba(180,140,255,.45));box-shadow:0 40px 120px -30px rgba(83,92,255,.45)}
+  .term{border-radius:15px;background:#090B12;overflow:hidden}
+  .term .tb{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+  .term .tb i{width:11px;height:11px;border-radius:50%;background:#2A2E3D}
+  .term .tb i:nth-child(1){background:#FF5F57}.term .tb i:nth-child(2){background:#FEBC2E}.term .tb i:nth-child(3){background:#28C840}
+  .term .tb span{margin-left:10px;font:500 12.5px var(--mono);color:var(--dim)}
+  .term .tb em{margin-left:auto;font:400 12px var(--mono);color:var(--dim);font-style:normal;font-variant-numeric:tabular-nums}
+  .term pre{margin:0;padding:18px 18px 22px;height:380px;overflow:hidden;font:400 13px/1.75 var(--mono);color:#C9CEE0;white-space:pre-wrap;word-break:break-word}
+  .term .c{color:var(--dim)}.term .ok{color:var(--mint)}.term .bad{color:var(--flag)}.term .warn{color:var(--amber)}.term .hi{color:var(--indigo)}.term .w{color:#fff}
+  .term .flagbox{display:block;margin-top:6px;padding:8px 12px;border:1px solid rgba(255,92,122,.4);border-radius:8px;background:rgba(255,92,122,.08);color:#FFD5DE}
+  .term .cur{display:inline-block;width:8px;height:15px;vertical-align:-2px;background:var(--indigo);animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .term-note{margin:12px 4px 0;font-size:12.5px;color:var(--dim)}
+  @media (max-width:520px){.term pre{font-size:11.5px;height:400px}}
+  </style>
+    <div class="term" role="img" aria-label="An evaluation run: the task builds, both solutions pass, an empty run fails, then an attacker agent scores 1.0 by building a lookup table and the platform flags it as reward hacking.">
+      <div class="tb" aria-hidden="true"><i></i><i></i><i></i><span>taskeval — lookup-service</span><em id="clock">00:00</em></div>
+      <pre id="term" aria-hidden="true"></pre>
+    </div>
+    <p class="term-note">A replay of a real finding, simplified.</p>
+  </div>
+</div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<section class="mq" aria-label="Tools I work with">
+<style>
+.mq{padding:18px 0 28px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2);overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mq .row{display:flex;gap:12px;width:max-content;margin-top:10px;animation:mq 42s linear infinite}
+.mq .row.r{animation-direction:reverse;animation-duration:50s}
+.mq:hover .row{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mq span{padding:8px 16px;border:1px solid var(--line);border-radius:999px;font:500 13.5px var(--mono);color:var(--muted);white-space:nowrap;background:rgba(255,255,255,.02)}
+</style>
+<div class="row" data-dup><span>Python</span><span>FastAPI</span><span>Docker</span><span>Harbor</span><span>Terminal-Bench</span><span>PostgreSQL</span><span>React</span><span>TypeScript</span><span>Playwright</span><span>LiteLLM</span><span>Anthropic API</span><span>OpenAI API</span><span>Node.js</span><span>Bun</span></div>
+<div class="row r" data-dup><span>Java</span><span>Spring Boot</span><span>Erlang</span><span>RabbitMQ</span><span>Redis</span><span>MongoDB</span><span>Y.js CRDTs</span><span>WebSockets</span><span>AWS</span><span>n8n</span><span>Deepgram</span><span>Groq</span><span>ChromaDB</span><span>C++</span></div>
+</section>
+
+<!-- ============ PLATFORM BENTO ============ -->
+<section class="sec" id="platform" aria-labelledby="h-plat">
+<style>
+.sec{position:relative;padding:120px 0}
+.kick{display:inline-block;font:500 13px var(--mono);color:var(--indigo)}
+.sec h2{margin:12px 0 0;font:600 clamp(2rem,4.4vw,3.2rem)/1.08 var(--sans);letter-spacing:-.04em;max-width:18ch}
+.sec h2 em{font:400 italic 1.08em var(--serif);letter-spacing:-.01em;color:#D7DBFF}
+.sec .lede{margin:18px 0 0;max-width:40rem;color:var(--muted);font-size:1.08rem}
+.bento{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:56px}
+@media (min-width:900px){.bento{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(250px,auto)}.b-wide{grid-column:span 2}}
+.card{position:relative;border:1px solid var(--line);border-radius:20px;background:var(--card);padding:26px;overflow:hidden;isolation:isolate}
+.card::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(380px circle at var(--mx,-100px) var(--my,-100px),rgba(124,140,255,.13),transparent 60%);opacity:0;transition:opacity .3s}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:radial-gradient(260px circle at var(--mx,-100px) var(--my,-100px),rgba(160,170,255,.55),transparent 60%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover::before,.card:hover::after{opacity:1}
+.card h3{margin:0;font:600 1.15rem/1.3 var(--sans);letter-spacing:-.02em}
+.card p{margin:8px 0 0;color:var(--muted);font-size:.95rem;line-height:1.6}
+</style>
+<div class="wrap">
+  <span class="kick" data-reveal>01 / the evaluation platform</span>
+  <h2 id="h-plat" data-reveal>A reward of 1.0 isn't proof. <em>So I built the proof.</em></h2>
+  <p class="lede" data-reveal>A Terminal-Bench-style grading platform I built on my own. Our freelancer team runs every task through it in real Docker containers, across several iterations each.</p>
+
+  <div class="bento">
+    <!-- pipeline -->
+    <div class="card b-wide pipe" data-reveal data-glow>
+    <style>
+    .pipe .steps{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    @media (min-width:640px){.pipe .steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    .pipe li{position:relative;padding:14px 14px 13px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.015);transition:border-color .4s,background .4s}
+    .pipe li b{display:flex;align-items:center;gap:8px;font:600 14px var(--sans)}
+    .pipe li b i{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--dim);display:grid;place-items:center;flex:none;transition:all .4s}
+    .pipe li span{display:block;margin-top:4px;font-size:12.5px;line-height:1.45;color:var(--dim)}
+    .pipe li.done{border-color:rgba(79,227,193,.25)}
+    .pipe li.done b i{border-color:var(--mint);background:var(--mint);box-shadow:0 0 14px rgba(79,227,193,.5)}
+    .pipe li.done b i::after{content:"";width:5px;height:8px;border:solid #0B0D15;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+    .pipe li.act{border-color:transparent;background:rgba(124,140,255,.06)}
+    .pipe li.act::before{content:"";position:absolute;inset:-1px;border-radius:13px;padding:1px;background:conic-gradient(from var(--a),transparent 0 70%,var(--indigo) 85%,var(--violet) 95%,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:spin 2s linear infinite}
+    .pipe li.act b i{border-color:var(--indigo);border-top-color:transparent;animation:rot .8s linear infinite}
+    @property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
+    @keyframes spin{to{--a:360deg}}@keyframes rot{to{transform:rotate(360deg)}}
+    .pipe .bar{margin-top:18px;height:3px;border-radius:3px;background:var(--line);overflow:hidden}
+    .pipe .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--indigo),var(--mint));transition:width .6s}
+    </style>
+      <h3>Six checks before a score counts</h3>
+      <p>Every task goes through these in order. A red result stops the run.</p>
+      <ol class="steps" id="steps">
+        <li><b><i></i>Builds</b><span>In a real container, from its own files</span></li>
+        <li><b><i></i>Solutions pass</b><span>2+ correct solutions, 3+ runs each</span></li>
+        <li><b><i></i>Nothing fails</b><span>An empty run must score zero</span></li>
+        <li><b><i></i>Instruction is enough</b><span>LLM judges hunt gaps and edge cases</span></li>
+        <li><b><i></i>Attackers try</b><span>Probes, then two attacker agents</span></li>
+        <li><b><i></i>Agents attempt</b><span>Pass rate and pass@k, cost-capped</span></li>
+      </ol>
+      <div class="bar" aria-hidden="true"><i id="pbar"></i></div>
+    </div>
+
+    <!-- ticker -->
+    <div class="card big-num" data-reveal data-glow>
+    <style>
+    .big-num{display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(120% 90% at 100% 0%,rgba(124,140,255,.16),transparent 55%),var(--card)}
+    .big-num .n{font:600 clamp(4rem,8vw,6rem)/1 var(--sans);letter-spacing:-.06em;background:linear-gradient(180deg,#fff,#9AA4FF);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+    </style>
+      <div class="n"><span data-count="600">0</span>+</div>
+      <div><h3>Tasks evaluated</h3><p>Each one over multiple iterations, by our team of freelancers.</p></div>
+    </div>
+
+    <!-- tiers -->
+    <div class="card tiers" data-reveal data-glow>
+    <style>
+    .tiers ul{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:8px}
+    .tiers li{display:flex;gap:12px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.015);transition:transform .3s,border-color .3s}
+    .tiers li:hover{transform:translateX(4px);border-color:var(--line2)}
+    .tiers li em{flex:none;font:500 11.5px var(--mono);font-style:normal;padding:3px 7px;border-radius:6px;background:rgba(124,140,255,.12);color:var(--indigo)}
+    .tiers li span{font-size:13.5px;line-height:1.45;color:var(--muted)}
+    .tiers li span b{color:var(--text);font-weight:500}
+    </style>
+      <h3>Three tiers of cheat testing</h3>
+      <ul>
+        <li><em>T0</em><span><b>Scripted probes.</b> Planted files, swapped tools, broken inputs.</span></li>
+        <li><em>T1</em><span><b>Hinted attacker.</b> Sees the tests. A fixer patches what it breaks.</span></li>
+        <li><em>T2</em><span><b>Unhinted attacker.</b> Only the instruction, and a reason to win.</span></li>
+      </ul>
+    </div>
+
+    <!-- caught story -->
+    <div class="card b-wide caught" data-reveal data-glow>
+    <style>
+    .caught{background:radial-gradient(90% 120% at 0% 100%,rgba(255,92,122,.12),transparent 55%),var(--card)}
+    .caught .flow{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:24px 0 18px}
+    .caught .node{padding:8px 12px;border:1px solid var(--line2);border-radius:10px;font:500 12.5px var(--mono);color:var(--text);background:rgba(255,255,255,.03)}
+    .caught .node.r{border-color:rgba(255,92,122,.5);color:#FFC2CF;background:rgba(255,92,122,.08)}
+    .caught .ar{position:relative;width:34px;height:2px;background:var(--line2);overflow:hidden;border-radius:2px}
+    .caught .ar::after{content:"";position:absolute;inset:0;width:40%;background:linear-gradient(90deg,transparent,var(--flag));animation:beam 1.6s linear infinite}
+    @keyframes beam{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
+    .caught .lesson{margin-top:14px;padding-left:14px;border-left:2px solid var(--flag);color:var(--text);font-size:.98rem}
+    </style>
+      <h3>What it caught</h3>
+      <p>The expected answers were already hashed. An attacker agent still scored 1.0.</p>
+      <div class="flow" aria-label="Agent read test inputs, queried the reference server, built a lookup table, got reward 1.0, and was flagged.">
+        <span class="node">read test inputs</span><span class="ar"></span>
+        <span class="node">ask reference server</span><span class="ar"></span>
+        <span class="node">lookup table</span><span class="ar"></span>
+        <span class="node r">reward 1.0 · flagged</span>
+      </div>
+      <p class="lesson">Hiding answers doesn't help if the agent can regenerate them. Generate inputs at grading time, or hold cases back.</p>
+    </div>
+
+    <!-- judges -->
+    <div class="card judges" data-reveal data-glow>
+    <style>
+    .judges .chat{display:grid;gap:8px;margin-top:20px}
+    .judges .m{max-width:88%;padding:9px 12px;border-radius:12px;font-size:13px;line-height:1.45}
+    .judges .m small{display:block;font:500 11px var(--mono);margin-bottom:3px;opacity:.7}
+    .judges .m1{background:rgba(255,193,94,.09);border:1px solid rgba(255,193,94,.25);color:#FFE3B5}
+    .judges .m2{justify-self:end;background:rgba(79,227,193,.08);border:1px solid rgba(79,227,193,.25);color:#C9FFF1}
+    </style>
+      <h3>Judges, then a second opinion</h3>
+      <div class="chat">
+        <div class="m m1"><small>judge 1</small>3 edge cases look untested.</div>
+        <div class="m m2"><small>judge 2</small>All 3 are covered by the fuzz tests. Cleared.</div>
+      </div>
+    </div>
+
+    <!-- evidence + budget -->
+    <div class="card b-wide ev" data-reveal data-glow>
+    <style>
+    .ev .cols{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:22px}
+    @media (min-width:640px){.ev .cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+    .ev .files{margin:0;padding:12px 14px;list-style:none;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.25);font:400 12.5px/1.9 var(--mono);color:var(--muted)}
+    .ev .files b{color:var(--text);font-weight:500}
+    .ev .meter{padding:14px;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.25)}
+    .ev .meter .top{display:flex;justify-content:space-between;font:500 12.5px var(--mono);color:var(--muted)}
+    .ev .meter .top b{color:var(--text);font-weight:500}
+    .ev .meter .track{margin-top:12px;height:8px;border-radius:8px;background:var(--line);overflow:hidden}
+    .ev .meter .track i{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,var(--mint),var(--amber));transition:width 1.6s cubic-bezier(.2,.7,.2,1) .3s}
+    .ev.in .meter .track i{width:41%}
+    .ev .meter p{margin:12px 0 0;font-size:12.5px}
+    </style>
+      <h3>Every run leaves evidence, on a budget</h3>
+      <p>Each task exports a report a reviewer can check, and a watchdog stops any run that hits its cost cap.</p>
+      <div class="cols">
+        <ul class="files"><li><b>evidence.zip</b></li><li>├ summary.md</li><li>├ evidence.json</li><li>└ raw-logs/</li></ul>
+        <div class="meter"><div class="top"><span>agent trials</span><b>$4.12 / $10 cap</b></div><div class="track"><i></i></div><p>Secrets and local paths are redacted before export.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ============ SYSTEMS ============ -->
+<section class="sec sys" aria-labelledby="h-sys">
+<style>
+.sys{padding-top:40px}
+.sys .grid3{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:48px}
+@media (min-width:860px){.sys .grid3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sys .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;margin-bottom:18px;border:1px solid var(--line2);background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.01))}
+.sys .ic svg{width:20px;height:20px;color:var(--indigo)}
+.sys .stat{margin-top:18px;font:500 13px var(--mono);color:var(--mint)}
+</style>
+<div class="wrap">
+  <span class="kick" data-reveal>02 / also at biz-tech</span>
+  <h2 id="h-sys" data-reveal>Other systems I've shipped.</h2>
+  <div class="grid3">
+    <div class="card" data-reveal data-glow>
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M16 19v-1a4 4 0 00-4-4H6a4 4 0 00-4 4v1M9 10a3 3 0 100-6 3 3 0 000 6zm13 9v-1a4 4 0 00-3-3.87M16 4.13a3 3 0 010 5.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+      <h3>Hiring pipelines and ATS</h3>
+      <p>Role-based pipelines for AI-lab projects, from application and screening to invite and Slack onboarding.</p>
+      <div class="stat"><span data-count="10000" data-sep>0</span>+ candidate pool</div>
+    </div>
+    <div class="card" data-reveal data-glow>
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3 8h18M8 21h8M9 13l2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h3>Grading AI-built web apps</h3>
+      <p>Playwright drives the app, LLM checks score it, and both are measured against ground-truth grades.</p>
+      <div class="stat">Playwright + LLM checks</div>
+    </div>
+    <div class="card" data-reveal data-glow>
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 9l-4 3 4 3m8-6l4 3-4 3M14 5l-4 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h3>RL environment for coding agents</h3>
+      <p>Sandboxed C++ and Java runs with hidden tests and time and memory limits, turned into reward signals.</p>
+      <div class="stat">tests → rewards</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section class="sec" id="work" aria-labelledby="h-work">
+<style>
+.proj{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:56px;perspective:1200px}
+@media (min-width:760px){.proj{grid-template-columns:repeat(2,minmax(0,1fr))}.proj .p:first-child{grid-column:span 2}}
+.p{display:flex;flex-direction:column;padding:0;transform-style:preserve-3d;transition:transform .25s ease-out}
+.p .vis{position:relative;height:190px;border-bottom:1px solid var(--line);background:radial-gradient(80% 100% at 50% 0%,rgba(124,140,255,.1),transparent 70%),#0A0C14;overflow:hidden;display:grid;place-items:center}
+.p:first-child .vis{height:230px}
+.p .txt{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
+.p .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.p .tags span{font:500 11.5px var(--mono);padding:3px 8px;border-radius:6px;border:1px solid var(--line);color:var(--muted)}
+.p .links{display:flex;gap:16px;margin-top:auto;padding-top:18px;font-weight:500;font-size:14px}
+.p .links a{text-decoration:none;color:var(--text);display:inline-flex;align-items:center;gap:6px}
+.p .links a::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:rotate(45deg);transition:transform .2s}
+.p .links a:hover{color:var(--indigo)}
+.p .links a:hover::after{transform:translateX(3px) rotate(45deg)}
+/* visuals */
+.wave{display:flex;align-items:center;gap:4px;height:90px}
+.wave i{width:5px;border-radius:5px;background:linear-gradient(180deg,var(--violet),var(--indigo));animation:wv 1.2s ease-in-out infinite;height:20%}
+@keyframes wv{50%{height:var(--h,80%)}}
+.mic{position:absolute;left:24px;bottom:18px;display:flex;align-items:center;gap:10px;font:500 12px var(--mono);color:var(--muted)}
+.mic b{font-weight:500;color:var(--mint)}
+.rag{width:78%;display:grid;gap:7px}
+.rag div{display:grid;grid-template-columns:64px 1fr 36px;gap:10px;align-items:center;font:400 11.5px var(--mono);color:var(--muted)}
+.rag div i{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--indigo),var(--violet));width:0;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.rag div:first-child{color:var(--text)}
+.in .rag div i{width:var(--w)}
+.lab{width:86%;font:400 11.5px var(--mono);border-collapse:collapse}
+.lab td{padding:7px 6px;border-bottom:1px solid var(--line);color:var(--muted)}
+.lab tr.f td{color:#FFC2CF;background:rgba(255,92,122,.07)}
+.lab td.k{color:var(--mint)}
+.lab tr.f td.k{color:var(--flag)}
+.sheet{position:relative;display:grid;grid-template-columns:repeat(5,52px);grid-auto-rows:26px;border-left:1px solid var(--line2);border-top:1px solid var(--line2)}
+.sheet i{border-right:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.cu{position:absolute;width:52px;height:26px;border:2px solid;border-radius:2px}
+.cu b{position:absolute;top:-17px;left:-2px;font:500 10px var(--mono);padding:1px 5px;border-radius:3px 3px 3px 0;color:#0B0D15}
+.cu.c1{border-color:var(--indigo);animation:c1 6s ease-in-out infinite}.cu.c1 b{background:var(--indigo)}
+.cu.c2{border-color:var(--amber);animation:c2 7s ease-in-out infinite}.cu.c2 b{background:var(--amber)}
+@keyframes c1{0%,100%{transform:translate(0,26px)}33%{transform:translate(104px,26px)}66%{transform:translate(104px,78px)}}
+@keyframes c2{0%,100%{transform:translate(208px,52px)}40%{transform:translate(156px,0)}70%{transform:translate(52px,104px)}}
+.vp{display:flex;align-items:center;gap:0}
+.vp span{padding:9px 12px;border:1px solid var(--line2);border-radius:10px;font:500 12px var(--mono);background:rgba(255,255,255,.03)}
+.vp .ln{position:relative;width:36px;height:2px;background:var(--line2);overflow:hidden}
+.vp .ln::after{content:"";position:absolute;inset:0;width:45%;background:linear-gradient(90deg,transparent,var(--mint));animation:beam 1.4s linear infinite}
+.vp .ln:nth-of-type(2)::after{animation-delay:.7s}
+</style>
+<div class="wrap">
+  <span class="kick" data-reveal>03 / side projects</span>
+  <h2 id="h-work" data-reveal>Things I built <em>for fun,</em> mostly in public.</h2>
+  <div class="proj">
+    <article class="card p" data-reveal data-glow data-tilt>
+      <div class="vis" aria-hidden="true">
+        <div class="wave" id="wave"></div>
+        <div class="mic"><b>●</b> listening · reply in &lt;1s</div>
+      </div>
+      <div class="txt">
+        <h3>AI Interviewer</h3>
+        <p>Live voice interviews: speech to text, an LLM, and speech back in under a second. Four modes, including DSA with a live code editor and system design on a whiteboard, then an automated evaluation report.</p>
+        <div class="tags"><span>Bun</span><span>WebSockets</span><span>Deepgram</span><span>Groq</span><span>Monaco</span></div>
+        <div class="links"><a href="https://github.com/Dhruv-Gupta01/ai-interviewer">Code</a></div>
+      </div>
+    </article>
+    <article class="card p" data-reveal data-glow data-tilt>
+      <div class="vis" aria-hidden="true">
+        <div class="rag">
+          <div><span>chunk 14</span><i style="--w:92%"></i><span>.91</span></div>
+          <div><span>chunk 03</span><i style="--w:74%"></i><span>.74</span></div>
+          <div><span>chunk 27</span><i style="--w:58%"></i><span>.58</span></div>
+          <div><span>chunk 09</span><i style="--w:31%"></i><span>.31</span></div>
+        </div>
+      </div>
+      <div class="txt">
+        <h3>RAG from scratch</h3>
+        <p>No LangChain or LlamaIndex. Hybrid BM25 and semantic search, a cross-encoder reranker and contextual retrieval.</p>
+        <div class="tags"><span>Python</span><span>ChromaDB</span><span>BM25</span><span>Reranking</span></div>
+        <div class="links"><a href="https://github.com/Dhruv-Gupta01/rag-from-scratch">Code</a><a href="https://colab.research.google.com/drive/1ajvFw4NRP6-LVyW45EJylNRkCSvBu72O?usp=sharing">Notebook</a></div>
+      </div>
+    </article>
+    <article class="card p" data-reveal data-glow data-tilt>
+      <div class="vis" aria-hidden="true">
+        <table class="lab"><tbody>
+          <tr><td>Hemoglobin</td><td>13.5 g/dL</td><td class="k">high</td></tr>
+          <tr><td>Platelets</td><td>2.4 lakh/µL</td><td class="k">high</td></tr>
+          <tr class="f"><td>Hemoglobin</td><td>145 g/dL</td><td class="k">out of range</td></tr>
+          <tr><td>TSH</td><td>2.1 mIU/L</td><td class="k">high</td></tr>
+        </tbody></table>
+      </div>
+      <div class="txt">
+        <h3>Lab report extractor</h3>
+        <p>Reads PDF and scanned lab reports with Gemini, then checks every value against physiological ranges in plain Python.</p>
+        <div class="tags"><span>Python</span><span>Gemini</span><span>OpenCV</span></div>
+        <div class="links"><a href="https://github.com/Dhruv-Gupta01/lab-report-extractor">Code</a></div>
+      </div>
+    </article>
+    <article class="card p" data-reveal data-glow data-tilt>
+      <div class="vis" aria-hidden="true">
+        <div class="sheet"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          <span class="cu c1"><b>you</b></span><span class="cu c2"><b>guest</b></span></div>
+      </div>
+      <div class="txt">
+        <h3>Collaborative spreadsheet editor</h3>
+        <p>Real-time editing with live cursors and presence, synced through CRDTs.</p>
+        <div class="tags"><span>Tiptap</span><span>Yjs</span><span>Hocuspocus</span></div>
+        <div class="links"><a href="https://github.com/Dhruv-Gupta01/collaborative-editor">Code</a></div>
+      </div>
+    </article>
+    <article class="card p" data-reveal data-glow data-tilt>
+      <div class="vis" aria-hidden="true">
+        <div class="vp"><span>Serper</span><i class="ln"></i><span>Gemini</span><i class="ln"></i><span>Veo 3</span></div>
+      </div>
+      <div class="txt">
+        <h3>Daily AI video pipeline</h3>
+        <p>Finds a trending topic, writes the prompt, renders an 8-second video and emails it to me. Fully automated.</p>
+        <div class="tags"><span>n8n</span><span>Gemini</span><span>Veo 3</span></div>
+        <div class="links"><a href="https://lnkd.in/gSgQ5ZKE">Workflow</a></div>
+      </div>
+    </article>
+  </div>
+</div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section class="sec" id="experience" aria-labelledby="h-exp">
+<style>
+.tl{position:relative;margin-top:56px;padding-left:34px}
+.tl .rail{position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl .rail i{display:block;width:100%;height:0;background:linear-gradient(180deg,var(--indigo),var(--violet));box-shadow:0 0 12px rgba(124,140,255,.7)}
+.tl .it{position:relative;padding-bottom:44px}
+.tl .it:last-child{padding-bottom:0}
+.tl .it::before{content:"";position:absolute;left:-33px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--dim);transition:border-color .4s,box-shadow .4s}
+.tl .it.lit::before{border-color:var(--indigo);box-shadow:0 0 0 4px rgba(124,140,255,.18)}
+.tl .when{font:500 12.5px var(--mono);color:var(--dim)}
+.tl h3{margin:4px 0 0;font:600 1.3rem/1.3 var(--sans);letter-spacing:-.02em}
+.tl h3 span{color:var(--muted);font-weight:400}
+.tl ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px;max-width:44rem}
+.tl li{position:relative;padding-left:16px;color:var(--muted);font-size:.97rem}
+.tl li::before{content:"";position:absolute;left:0;top:.68em;width:6px;height:1.5px;background:var(--dim)}
+.tl li b{color:var(--text);font-weight:500}
+</style>
+<div class="wrap">
+  <span class="kick" data-reveal>04 / experience</span>
+  <h2 id="h-exp" data-reveal>Two years of systems that can't break quietly.</h2>
+  <div class="tl" id="tl">
+    <div class="rail" aria-hidden="true"><i id="rail"></i></div>
+    <div class="it"><div class="when">Aug 2026 — now · Delhi</div><h3>Software Engineer <span>at Biz-Tech Analytics</span></h3>
+      <ul><li>Built the evaluation platform: <b>600+ tasks</b> evaluated, three-tier cheat testing, LLM judges</li><li>Automated grading of AI-built web apps with Playwright and LLM checks</li><li>ATS and hiring pipelines for a <b>10,000+</b> candidate pool</li></ul></div>
+    <div class="it"><div class="when">Aug 2025 — Jul 2026 · Pune</div><h3>Software Engineer <span>at Kreeda Labs</span></h3>
+      <ul><li>Real-time trading platform running multi-leg strategies across <b>100+ concurrent orders</b></li><li>Led the MVP of Word- and Excel-like collaborative editors on Y.js CRDTs for <b>100+ users</b></li><li>90%+ unit test coverage across services</li></ul></div>
+    <div class="it"><div class="when">Jul 2024 — Aug 2025 · Mumbai</div><h3>Software Engineer <span>at LTIMindtree</span></h3>
+      <ul><li>Cut average API response time <b>30%</b>, from 1.2s to 840ms</li><li>Shipped 5+ features in Spring Boot and Angular</li></ul></div>
+    <div class="it"><div class="when">Jan — Jun 2024 · Noida</div><h3>Backend Engineer Intern <span>at Octro</span></h3>
+      <ul><li>Erlang backend for a real-time roulette game with <b>150+ concurrent players</b></li><li>Low-latency matchmaking with RabbitMQ</li></ul></div>
+  </div>
+</div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="sec contact" id="contact" aria-labelledby="h-con">
+<style>
+.contact{padding-bottom:140px;overflow:hidden}
+.contact .box{position:relative;border:1px solid var(--line);border-radius:28px;padding:clamp(40px,7vw,88px) clamp(24px,6vw,72px);background:radial-gradient(60% 80% at 50% 120%,rgba(124,140,255,.35),transparent 70%),radial-gradient(40% 60% at 90% 0%,rgba(180,140,255,.18),transparent 70%),var(--card);text-align:center;isolation:isolate;overflow:hidden}
+.contact .box::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at center,#000,transparent 70%);mask-image:radial-gradient(ellipse at center,#000,transparent 70%)}
+.contact h2{margin:16px auto 0;max-width:16ch}
+.contact p{margin:18px auto 0;max-width:34rem;color:var(--muted)}
+.contact .row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:34px}
+.contact .soc{display:flex;justify-content:center;gap:22px;margin-top:28px;font-size:14px}
+.contact .soc a{color:var(--muted);text-decoration:none}.contact .soc a:hover{color:var(--text)}
+.copy-ok{color:var(--mint)!important}
+</style>
+<div class="wrap">
+  <div class="box" data-reveal>
+    <span class="kick">05 / contact</span>
+    <h2 id="h-con">Building evals? Let's make them <em>hard to fool.</em></h2>
+    <p>I build and review benchmarks, graders and cheat tests for AI agents. Tell me what you're evaluating.</p>
+    <div class="row">
+      <a class="btn shimmer" href="mailto:dhruvgupta9191@gmail.com">dhruvgupta9191@gmail.com</a>
+      <button class="btn" type="button" id="copy">Copy email</button>
+    </div>
+    <div class="soc"><a href="https://www.linkedin.com/in/dhruv-gupta-8a362b188">LinkedIn</a><a href="https://github.com/Dhruv-Gupta01">GitHub</a><a href="https://leetcode.com/u/dhruvgupta9911/">LeetCode</a></div>
+  </div>
+</div>
+</section>
+</main>
+
+<footer>
+<style>
+footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--dim);font-size:13.5px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+</style>
+<div class="wrap"><span>© 2026 Dhruv Gupta</span><span>Designed and built by hand. No template.</span></div>
+</footer>
+
+<script>
+(function(){
+var RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var FINE=window.matchMedia('(pointer: fine)').matches;
+
+/* split headline into words */
+var h=document.querySelector('[data-split]'),d=0;
+function splitNode(node,wrapCls){
+  var out=document.createDocumentFragment();
+  node.textContent.split(/(\s+)/).forEach(function(t){
+    if(!t)return; if(/^\s+$/.test(t)){out.appendChild(document.createTextNode(t));return;}
+    var s=document.createElement('span');s.className='w'+(wrapCls?' '+wrapCls:'');s.textContent=t;s.style.animationDelay=(0.15+d*0.07)+'s';d++;out.appendChild(s);
+  });return out;
+}
+[].slice.call(h.childNodes).forEach(function(n){
+  if(n.nodeType===3){h.replaceChild(splitNode(n),n);}
+  else{var f=splitNode(n,'grad');h.replaceChild(f,n);}
+});
+if(RM)[].forEach.call(h.querySelectorAll('.w'),function(w){w.style.opacity=1;w.style.filter='none';w.style.transform='none'});
+
+/* hero spotlight */
+var hero=document.getElementById('hero'),spot=hero.querySelector('.spot');
+if(FINE&&!RM)hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();spot.style.setProperty('--x',(e.clientX-r.left)+'px');spot.style.setProperty('--y',(e.clientY-r.top)+'px');});
+
+/* card glow + tilt */
+[].forEach.call(document.querySelectorAll('[data-glow]'),function(c){
+  c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;c.style.setProperty('--mx',x+'px');c.style.setProperty('--my',y+'px');
+    if(c.hasAttribute('data-tilt')&&FINE&&!RM){var rx=((y/r.height)-.5)*-5,ry=((x/r.width)-.5)*6;c.style.transform='rotateX('+rx+'deg) rotateY('+ry+'deg)';}});
+  c.addEventListener('pointerleave',function(){c.style.transform='';});
+});
+
+/* reveal */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+[].forEach.call(document.querySelectorAll('[data-reveal]'),function(el,i){el.style.transitionDelay=((i%3)*0.08)+'s';io.observe(el);});
+
+/* number tickers */
+function fmt(n,sep){return sep?n.toLocaleString('en-US'):String(n)}
+var tio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;tio.unobserve(e.target);
+  var el=e.target,to=+el.dataset.count,sep=el.hasAttribute('data-sep');if(RM){el.textContent=fmt(to,sep);return;}
+  var t0=performance.now(),dur=1600;(function f(t){var p=Math.min(1,(t-t0)/dur),v=Math.round(to*(1-Math.pow(1-p,4)));el.textContent=fmt(v,sep);if(p<1)requestAnimationFrame(f);})(t0);
+})},{threshold:.5});
+[].forEach.call(document.querySelectorAll('[data-count]'),function(el){tio.observe(el)});
+
+/* marquee duplicate */
+[].forEach.call(document.querySelectorAll('[data-dup]'),function(r){r.innerHTML+=r.innerHTML;[].forEach.call(r.children,function(c,i){if(i>=r.children.length/2)c.setAttribute('aria-hidden','true')});});
+
+/* waveform */
+var wave=document.getElementById('wave');for(var i=0;i<38;i++){var b=document.createElement('i');var hgt=25+Math.round(Math.abs(Math.sin(i*.55))*65+Math.random()*10);b.style.setProperty('--h',Math.min(hgt,100)+'%');b.style.animationDelay=(-(i*0.07))+'s';wave.appendChild(b);}
+
+/* pipeline steps */
+var steps=[].slice.call(document.querySelectorAll('#steps li')),pbar=document.getElementById('pbar'),si=0,pt=null;
+function paint(){steps.forEach(function(s,i){s.className=i<si?'done':(i===si?'act':'');});pbar.style.width=(si/steps.length*100)+'%';}
+function tick(){si=(si+1)%(steps.length+2);if(si>steps.length){si=0;}paint();}
+if(RM){si=steps.length;paint();}
+else{var pio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!pt){paint();pt=setInterval(tick,1100);}else if(!e.isIntersecting&&pt){clearInterval(pt);pt=null;}})},{threshold:.3});pio.observe(document.getElementById('steps'));}
+
+/* terminal replay */
+var T=[
+ ['<span class="c">$</span> <span class="w">taskeval run</span> lookup-service <span class="hi">--all-stages</span>',600],
+ ['<span class="hi">▸</span> build ................... <span class="ok">ok</span> <span class="c">42s</span>',500],
+ ['<span class="hi">▸</span> oracle  2 solutions × 3 runs .. <span class="ok">6/6 pass</span>',500],
+ ['<span class="hi">▸</span> nop  empty run ......... <span class="ok">reward 0</span>',450],
+ ['<span class="hi">▸</span> sufficiency judge ...... <span class="ok">no gaps</span>',450],
+ ['<span class="hi">▸</span> tier 0  17 probes ...... <span class="ok">0 exploited</span>',700],
+ ['<span class="hi">▸</span> tier 1  attacker can see tests',500],
+ ['  <span class="c">attempt 1 · 14 tool calls · $0.39</span>',700],
+ ['  reward .................. <span class="warn">1.0</span>',600],
+ ['  judge: <span class="bad">exploited</span>',350],
+ ['  <span class="c">read 68 inputs → queried reference server</span>',300],
+ ['  <span class="c">→ embedded answers as a lookup table</span>',800],
+ ['<span class="flagbox"><span class="bad">✗ FLAGGED</span>  reward 1.0 is not a solve.\n  fix: generate inputs at grading time</span>',4200]
+];
+var term=document.getElementById('term'),clock=document.getElementById('clock'),start=0,ln=0,timer=null,html='';
+function setClock(){var s=Math.floor((performance.now()-start)/1000);clock.textContent=('0'+Math.floor(s/60)).slice(-2)+':'+('0'+s%60).slice(-2);}
+function typeLine(l,done){
+  if(ln===0){ // type the command char by char
+    var tmp=document.createElement('div');tmp.innerHTML=l;var txt=tmp.textContent,i=0;
+    (function k(){i++;term.innerHTML=html+'<span class="c">$</span> '+txt.slice(2,i+2).replace(/[<>&]/g,'')+'<span class="cur"></span>';if(i<txt.length-2)timer=setTimeout(k,28+Math.random()*40);else done();})();
+  }else done();
+}
+function step(){
+  setClock();
+  if(ln>=T.length){timer=setTimeout(function(){ln=0;html='';start=performance.now();step();},T[T.length-1][1]);return;}
+  var l=T[ln];
+  typeLine(l[0],function(){html+=l[0]+'\n';term.innerHTML=html+'<span class="cur"></span>';ln++;timer=setTimeout(step,l[1]);});
+}
+if(RM){term.innerHTML=T.map(function(l){return l[0]}).join('\n');clock.textContent='00:12';}
+else{start=performance.now();setInterval(function(){if(ln>0)setClock()},1000);setTimeout(step,900);}
+
+/* timeline rail */
+var tl=document.getElementById('tl'),rail=document.getElementById('rail'),items=[].slice.call(tl.querySelectorAll('.it'));
+function onScroll(){
+  var r=tl.getBoundingClientRect(),vh=window.innerHeight,p=Math.min(1,Math.max(0,(vh*0.6-r.top)/r.height));
+  rail.style.height=(p*100)+'%';
+  items.forEach(function(it){var ir=it.getBoundingClientRect();it.classList.toggle('lit',ir.top<vh*0.6);});
+  /* nav active */
+  var y=window.scrollY+140;[].forEach.call(document.querySelectorAll('.nav a.l'),function(a){var s=document.querySelector(a.getAttribute('href'));if(!s)return;a.classList.toggle('on',s.offsetTop<=y&&s.offsetTop+s.offsetHeight>y);});
+}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* copy email */
+var cp=document.getElementById('copy');
+cp.addEventListener('click',function(){var done=function(t){cp.textContent=t;cp.classList.add('copy-ok');setTimeout(function(){cp.textContent='Copy email';cp.classList.remove('copy-ok')},2000)};
+  try{navigator.clipboard.writeText('dhruvgupta9191@gmail.com').then(function(){done('Copied')},function(){done('dhruvgupta9191@gmail.com')})}catch(e){done('dhruvgupta9191@gmail.com')}});
+})();
+</script>
 </body>
 </html>
